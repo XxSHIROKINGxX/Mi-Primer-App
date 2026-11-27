@@ -1,0 +1,210 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-menu-button slot="start" aria-label="Abrir menú"></ion-menu-button>
+    <ion-title>Mi cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="profile-content">
+
+  <main class="profile-page">
+
+    <!-- ENCABEZADO -->
+    <header class="profile-heading">
+      <span class="profile-tag">RESUELVERD · MI CUENTA</span>
+      <h1>Mi perfil</h1>
+      <p>Administra tu información personal y profesional.</p>
+    </header>
+
+    <!-- CARGANDO -->
+    @if (cargando) {
+      <div class="profile-status">
+        <div class="loading-spinner"></div>
+        <p>Cargando tu perfil...</p>
+      </div>
+    }
+
+    <!-- MENSAJE DE ERROR -->
+    @if (error) {
+      <div class="profile-error" role="alert">
+        <strong>No se pudo completar la operación</strong>
+        <p>{{ error }}</p>
+
+        <button
+          type="button"
+          (click)="cargarPerfil()">
+          Intentar nuevamente
+        </button>
+      </div>
+    }
+
+    <!-- PERFIL -->
+    @if (!cargando && perfil) {
+
+      <!-- TARJETA PRINCIPAL -->
+      <ion-card class="profile-card">
+
+        <div class="profile-avatar">
+          {{ obtenerIniciales() }}
+        </div>
+
+        <div class="profile-identity">
+          <h2>{{ perfil.nombre_completo || 'Usuario' }}</h2>
+
+          <span class="account-badge">
+            {{ perfil.tipo_usuario === 'profesional'
+              ? 'Profesional'
+              : 'Cliente' }}
+          </span>
+
+          <p>Miembro de ResuelveRD</p>
+        </div>
+
+      </ion-card>
+
+      <ion-list class="profile-summary-list">
+        <ion-item><ion-label><h2>Tipo de cuenta</h2><p>{{ perfil.tipo_usuario === 'profesional' ? 'Profesional' : 'Cliente' }}</p></ion-label></ion-item>
+        <ion-item><ion-label><h2>Plataforma</h2><p>ResuelveRD · San Cristóbal</p></ion-label></ion-item>
+      </ion-list>
+
+      <!-- FORMULARIO -->
+      <form
+        class="profile-form"
+        (ngSubmit)="guardarCambios()">
+
+        <div class="form-heading">
+          <h2>Información personal</h2>
+          <p>Actualiza tus datos de contacto.</p>
+        </div>
+
+        <!-- NOMBRE -->
+        <div class="form-field">
+          <label for="nombreCompleto">
+            Nombre completo
+          </label>
+
+          <input
+            id="nombreCompleto"
+            type="text"
+            name="nombre_completo"
+            [(ngModel)]="perfil.nombre_completo"
+            placeholder="Introduce tu nombre completo"
+            required>
+        </div>
+
+        <!-- TELÉFONO -->
+        <div class="form-field">
+          <label for="telefono">
+            Número de teléfono
+          </label>
+
+          <input
+            id="telefono"
+            type="tel"
+            name="telefono"
+            [(ngModel)]="perfil.telefono"
+            placeholder="Ej. 8290000000"
+            required>
+        </div>
+
+        <!-- DATOS PROFESIONALES -->
+        @if (perfil.tipo_usuario === 'profesional') {
+
+          <div class="form-heading professional-heading">
+            <h2>Información profesional</h2>
+            <p>Datos de los servicios que ofreces.</p>
+          </div>
+
+          <div class="form-field">
+            <label for="especialidad">
+              Especialidad
+            </label>
+
+            <input
+              id="especialidad"
+              type="text"
+              name="especialidad"
+              [(ngModel)]="perfil.especialidad"
+              placeholder="Ej. Informática">
+          </div>
+
+          <div class="form-field">
+            <label for="municipio">
+              Municipio
+            </label>
+
+            <input
+              id="municipio"
+              type="text"
+              name="municipio"
+              [(ngModel)]="perfil.municipio"
+              placeholder="Ej. San Cristóbal">
+          </div>
+
+          <div class="form-field">
+            <label for="experiencia">
+              Años de experiencia
+            </label>
+
+            <input
+              id="experiencia"
+              type="text"
+              name="experiencia"
+              [(ngModel)]="perfil.experiencia"
+              placeholder="Ej. 1 a 3 años">
+          </div>
+
+        }
+
+        <!-- BOTÓN GUARDAR -->
+        <button
+          type="submit"
+          class="save-profile-button"
+          [disabled]="guardando">
+
+          {{ guardando ? 'Guardando...' : 'Guardar cambios' }}
+
+        </button>
+
+      </form>
+
+      <!-- MENSAJE DE ÉXITO -->
+      @if (mensaje) {
+        <div class="profile-success" role="status">
+          <span>✓</span>
+          {{ mensaje }}
+        </div>
+      }
+
+      <!-- CERRAR SESIÓN -->
+      <section class="logout-section">
+
+        <h3>Seguridad de la cuenta</h3>
+
+        <p>
+          Cierra tu sesión de ResuelveRD en este dispositivo.
+        </p>
+
+        <button
+          type="button"
+          class="logout-button"
+          [disabled]="guardando"
+          (click)="cerrarSesion()">
+
+          Cerrar sesión
+
+        </button>
+
+      </section>
+
+    }
+
+  </main>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" routerLink="/tabs/tab1" aria-label="Volver al inicio">
+      <ion-icon name="home-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

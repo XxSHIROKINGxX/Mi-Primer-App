@@ -1,0 +1,292 @@
+
+<ion-content [fullscreen]="true" class="access-content">
+
+  <main class="access-page">
+    <section class="access-card">
+
+      <!-- IDENTIDAD -->
+      <header class="access-brand">
+        <div class="access-logo">R</div>
+
+        <div class="access-brand-name">
+          Resuelve<span>RD</span>
+        </div>
+
+        <p>LO NECESITAS, LO ENCUENTRAS.</p>
+      </header>
+
+      <!-- VOLVER -->
+      <button
+        type="button"
+        class="back-button"
+        (click)="volver()">
+        ← Volver
+      </button>
+
+      <!-- PRESENTACIÓN -->
+      <section class="access-heading">
+
+        <div class="user-badge">
+          {{ tipoUsuario === 'cliente' ? 'CLIENTE' : 'PROFESIONAL' }}
+        </div>
+
+        <h1>
+          {{ modo === 'login' ? '¡Bienvenido!' : 'Crear cuenta' }}
+        </h1>
+
+        <p>
+          {{ tipoUsuario === 'cliente'
+            ? 'Encuentra profesionales para resolver lo que necesitas.'
+            : 'Conecta con nuevos clientes y ofrece tus servicios.' }}
+        </p>
+
+      </section>
+
+      <!-- FORMULARIO -->
+      <form
+        #accessForm="ngForm"
+        (ngSubmit)="submit(accessForm)"
+        novalidate>
+
+        <!-- NOMBRE COMPLETO -->
+        @if (modo === 'registro') {
+          <div class="form-field">
+            <label for="nombre">Nombre completo</label>
+
+            <input
+              id="nombre"
+              type="text"
+              name="nombre"
+              [(ngModel)]="nombre"
+              placeholder="Escribe tu nombre"
+              autocomplete="name"
+              required
+              minlength="3">
+          </div>
+
+          <!-- TELÉFONO -->
+          <div class="form-field">
+            <label for="telefono">Número de teléfono</label>
+
+            <input
+              id="telefono"
+              type="tel"
+              name="telefono"
+              [(ngModel)]="telefono"
+              placeholder="Ej. 8095551234"
+              autocomplete="tel"
+              required>
+          </div>
+
+          <!-- DATOS DEL PROFESIONAL -->
+          @if (tipoUsuario === 'profesional') {
+
+            <div class="form-field">
+              <label for="especialidad">Especialidad</label>
+
+              <select
+                id="especialidad"
+                name="especialidad"
+                [(ngModel)]="especialidad"
+                required>
+
+                <option value="" disabled>
+                  Selecciona tu especialidad
+                </option>
+
+                <option value="Plomería">Plomería</option>
+                <option value="Electricidad">Electricidad</option>
+                <option value="Refrigeración">Refrigeración</option>
+                <option value="Mecánica">Mecánica</option>
+                <option value="Limpieza">Limpieza</option>
+                <option value="Pintura">Pintura</option>
+                <option value="Carpintería">Carpintería</option>
+                <option value="Jardinería">Jardinería</option>
+                <option value="Informática">Informática</option>
+                <option value="Otro">Otro</option>
+
+              </select>
+            </div>
+
+            <!-- MUNICIPIO -->
+            <div class="form-field">
+              <label for="municipio">Municipio donde trabajas</label>
+
+              <select
+                id="municipio"
+                name="municipio"
+                [(ngModel)]="municipio"
+                required>
+
+                <option value="" disabled>
+                  Selecciona tu municipio
+                </option>
+
+                <option value="San Cristóbal">San Cristóbal</option>
+                <option value="Bajos de Haina">Bajos de Haina</option>
+                <option value="Nigua">Nigua</option>
+                <option value="Yaguate">Yaguate</option>
+                <option value="Villa Altagracia">Villa Altagracia</option>
+                <option value="Cambita Garabitos">Cambita Garabitos</option>
+                <option value="Los Cacaos">Los Cacaos</option>
+                <option value="Sabana Grande de Palenque">
+                  Sabana Grande de Palenque
+                </option>
+
+              </select>
+            </div>
+
+            <!-- EXPERIENCIA -->
+            <div class="form-field">
+              <label for="experiencia">Años de experiencia</label>
+
+              <select
+                id="experiencia"
+                name="experiencia"
+                [(ngModel)]="experiencia"
+                required>
+
+                <option value="" disabled>
+                  Selecciona tu experiencia
+                </option>
+
+                <option value="Menos de 1 año">Menos de 1 año</option>
+                <option value="1 a 3 años">1 a 3 años</option>
+                <option value="4 a 6 años">4 a 6 años</option>
+                <option value="Más de 6 años">Más de 6 años</option>
+
+              </select>
+            </div>
+
+          }
+        }
+
+        <!-- CORREO ELECTRÓNICO -->
+        <div class="form-field">
+          <label for="correo">Correo electrónico</label>
+
+          <input
+            id="correo"
+            type="email"
+            name="correo"
+            [(ngModel)]="correo"
+            placeholder="ejemplo@correo.com"
+            autocomplete="email"
+            required
+            email>
+        </div>
+
+        <!-- CONTRASEÑA -->
+        <div class="form-field">
+          <label for="contrasena">Contraseña</label>
+
+          <div class="password-container">
+
+            <input
+              id="contrasena"
+              [type]="mostrarContrasena ? 'text' : 'password'"
+              name="contrasena"
+              [(ngModel)]="contrasena"
+              placeholder="Mínimo 6 caracteres"
+              [autocomplete]="modo === 'login'
+                ? 'current-password'
+                : 'new-password'"
+              required
+              minlength="6">
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="mostrarContrasena = !mostrarContrasena">
+
+              {{ mostrarContrasena ? 'Ocultar' : 'Mostrar' }}
+
+            </button>
+
+          </div>
+        </div>
+
+        <!-- MENSAJE -->
+        @if (mensaje) {
+          <div class="form-message" role="status" aria-live="polite">
+            {{ mensaje }}
+          </div>
+        }
+        
+@if (puedeReenviarConfirmacion) {
+  <button
+    type="button"
+    class="register-button"
+    (click)="reenviarConfirmacion()"
+    [disabled]="procesando">
+
+    {{ procesando
+      ? 'Enviando...'
+      : 'Reenviar correo de confirmación' }}
+
+  </button>
+}
+
+
+        <!-- BOTÓN DE ENVÍO -->
+        <button
+          type="submit"
+          class="access-submit"
+          [disabled]="procesando">
+
+          {{ procesando
+            ? 'Procesando...'
+            : (modo === 'login' ? 'Iniciar sesión' : 'Crear mi cuenta') }}
+
+          <span>→</span>
+        </button>
+
+      </form>
+
+      <!-- CAMBIAR ENTRE REGISTRO E INICIO -->
+      
+<!-- RECUPERAR CONTRASEÑA -->
+@if (modo === 'login') {
+  <div class="register-section">
+    <button
+      type="button"
+      class="register-button"
+      (click)="olvidarContrasena()">
+      ¿Olvidaste tu contraseña?
+    </button>
+  </div>
+}
+
+<!-- CAMBIAR ENTRE REGISTRO E INICIO -->
+@if (modo === 'login' || modo === 'registro') {
+  <div class="register-section">
+    <p>
+      {{ modo === 'login'
+        ? '¿Todavía no tienes una cuenta?'
+        : '¿Ya tienes una cuenta?' }}
+    </p>
+
+    <button
+      type="button"
+      class="register-button"
+      (click)="cambiarModo()">
+      {{ modo === 'login'
+        ? 'Registrarme'
+        : 'Iniciar sesión' }}
+    </button>
+  </div>
+}
+
+
+    
+
+      <!-- PIE -->
+      <footer class="access-footer">
+        ResuelveRD © 2026
+        <span>San Cristóbal, República Dominicana</span>
+      </footer>
+
+    </section>
+  </main>
+
+</ion-content>

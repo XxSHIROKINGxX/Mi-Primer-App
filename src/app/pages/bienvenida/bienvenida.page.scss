@@ -1,0 +1,368 @@
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.welcome-content {
+  --background: #f3f6fb;
+}
+
+.welcome-page {
+  min-height: 100%;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 10% 10%, #dce9ff 0, transparent 32%),
+    radial-gradient(circle at 90% 90%, #ffe8e8 0, transparent 28%),
+    #f3f6fb;
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 510px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e7edf5;
+  border-radius: 28px;
+  box-shadow: 0 18px 55px rgba(18, 59, 120, 0.09);
+  box-sizing: border-box;
+}
+
+/* LOGOTIPO */
+
+.brand-header {
+  text-align: center;
+}
+
+.brand-logo {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 8px;
+  display: grid;
+  place-items: center;
+  background: #edf3ff;
+  border-radius: 22px;
+}
+
+.brand-logo svg {
+  width: 60px;
+  height: 60px;
+}
+
+.brand-name {
+  font-size: 35px;
+  font-weight: 850;
+  letter-spacing: -1.5px;
+  color: #123b78;
+}
+
+.brand-name span {
+  color: #e52b35;
+}
+
+.brand-subtitle {
+  margin: 5px 0 0;
+  color: #718096;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* PRESENTACIÓN */
+
+.hero-section {
+  margin-top: 35px;
+  text-align: center;
+}
+
+.location-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #526984;
+  background: #edf3fb;
+  padding: 8px 12px;
+  border-radius: 30px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.location-dot {
+  width: 8px;
+  height: 8px;
+  background: #19a66a;
+  border-radius: 50%;
+}
+
+.hero-section h1 {
+  margin: 20px 0 12px;
+  font-size: clamp(30px, 7vw, 40px);
+  line-height: 1.15;
+  font-weight: 850;
+  letter-spacing: -1.4px;
+  color: #123b78;
+}
+
+.hero-section h1 span {
+  color: #e52b35;
+}
+
+.hero-section p {
+  max-width: 340px;
+  margin: 0 auto;
+  color: #68778c;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ILUSTRACIÓN */
+
+.hero-illustration {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin: 24px 0;
+}
+
+.illustration-circle {
+  position: relative;
+  width: 150px;
+  height: 125px;
+  display: grid;
+  place-items: center;
+  border-radius: 35px;
+  background: linear-gradient(145deg, #e9f1ff, #f5f8ff);
+  border: 1px solid #dbe7fb;
+}
+
+.illustration-center {
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #ffffff;
+  border-radius: 22px;
+  background: #123b78;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 850;
+  box-shadow: 0 8px 20px rgba(18, 59, 120, 0.2);
+}
+
+.tool {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 4px 13px rgba(18, 59, 120, 0.12);
+  font-size: 21px;
+}
+
+.tool-one {
+  top: 12px;
+  left: 13px;
+}
+
+.tool-two {
+  top: 12px;
+  right: 13px;
+}
+
+.tool-three {
+  right: 10px;
+  bottom: 10px;
+}
+
+.illustration-caption {
+  margin-top: 10px;
+  color: #718096;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* SELECCIÓN DE USUARIO */
+
+.role-section {
+  margin-top: 28px;
+}
+
+.role-section h2 {
+  margin: 0;
+  color: #172f50;
+  font-size: 17px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.role-description {
+  margin: 8px 0 18px;
+  color: #8290a3;
+  font-size: 12px;
+  text-align: center;
+}
+
+.role-options {
+  display: grid;
+  gap: 12px;
+}
+
+.role-card {
+  width: 100%;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  text-align: left;
+  border: 1.5px solid #e2e9f2;
+  border-radius: 17px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.role-card:hover {
+  border-color: #123b78;
+  transform: translateY(-2px);
+}
+
+.role-card.selected {
+  border-color: #123b78;
+  background: #f0f5ff;
+  box-shadow: 0 4px 15px rgba(18, 59, 120, 0.09);
+}
+
+.role-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #edf3ff;
+  font-size: 23px;
+}
+
+.role-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.role-text strong {
+  color: #18365e;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.role-text small {
+  color: #8290a3;
+  font-size: 11px;
+}
+
+.selection-circle {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-left: auto;
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
+}
+
+.role-card.selected .selection-circle {
+  border: 6px solid #123b78;
+  background: #ffffff;
+}
+
+/* BOTÓN CONTINUAR */
+
+.continue-button {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 15px;
+  background: #123b78;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.continue-button:not(:disabled):hover {
+  background: #1b4d95;
+  transform: translateY(-2px);
+}
+
+.continue-button:disabled {
+  background: #aebdd1;
+  cursor: not-allowed;
+}
+
+.continue-button span {
+  font-size: 22px;
+}
+
+/* PIE DE PÁGINA */
+
+.welcome-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  margin-top: 27px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0f5;
+  text-align: center;
+}
+
+.welcome-footer span {
+  color: #8996a8;
+  font-size: 10px;
+}
+
+.welcome-footer strong {
+  color: #123b78;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+
+/* ACCESIBILIDAD Y MÓVILES */
+
+button:focus-visible {
+  outline: 3px solid #e52b35;
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .welcome-page {
+    padding: 16px 12px;
+  }
+
+  .welcome-card {
+    padding: 24px 19px;
+    border-radius: 22px;
+  }
+
+  .brand-name {
+    font-size: 31px;
+  }
+
+  .hero-section {
+    margin-top: 27px;
+  }
+}

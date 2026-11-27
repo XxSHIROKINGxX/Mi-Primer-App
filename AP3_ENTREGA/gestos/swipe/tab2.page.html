@@ -1,0 +1,385 @@
+
+<ion-content [fullscreen]="true" class="search-content">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content
+      pullingIcon="chevron-down-circle-outline"
+      pullingText="Desliza para actualizar"
+      refreshingSpinner="crescent"
+      refreshingText="Actualizando profesionales...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <main class="search-page">
+
+    <!-- ENCABEZADO -->
+    <header class="search-heading">
+      <app-sidebar-toggle></app-sidebar-toggle>
+      <span class="search-tag">RESUELVERD · DIRECTORIO</span>
+
+      <h1>Buscar profesionales</h1>
+
+      <p>
+        Encuentra especialistas que puedan ayudarte
+        con lo que necesitas.
+      </p>
+    </header>
+
+    <!-- BUSCADOR -->
+    <section class="search-panel">
+
+      <label for="buscarProfesional">
+        ¿Qué servicio necesitas?
+      </label>
+
+      <div class="search-input">
+        <span class="search-symbol">⌕</span>
+
+        <input
+          id="buscarProfesional"
+          type="search"
+          name="busqueda"
+          [(ngModel)]="busqueda"
+          placeholder="Ej. Plomería, electricidad..."
+          autocomplete="off">
+
+        @if (busqueda) {
+          <button
+            type="button"
+            class="clear-search"
+            (click)="busqueda = ''">
+            ×
+          </button>
+        }
+      </div>
+
+      <!-- FILTROS -->
+      <div class="filters-grid">
+
+        <div class="filter-field">
+          <label for="especialidad">Especialidad</label>
+
+          <select
+            id="especialidad"
+            name="especialidad"
+            [(ngModel)]="especialidadSeleccionada">
+
+            <option value="">Todas las especialidades</option>
+
+            @for (
+              especialidad of especialidadesDisponibles;
+              track especialidad
+            ) {
+              <option [value]="especialidad">
+                {{ especialidad }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="municipio">Municipio</label>
+
+          <select
+            id="municipio"
+            name="municipio"
+            [(ngModel)]="municipioSeleccionado">
+
+            <option value="">Todos los municipios</option>
+
+            @for (
+              municipio of municipiosDisponibles;
+              track municipio
+            ) {
+              <option [value]="municipio">
+                {{ municipio }}
+              </option>
+            }
+          </select>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="clear-filters"
+        (click)="limpiarFiltros()">
+        Limpiar filtros
+      </button>
+
+    </section>
+
+    <!-- PRÁCTICA DE GESTOS AP3 -->
+    <section class="results-section gesture-practice" aria-labelledby="gestureTitle">
+      <div class="results-heading">
+        <div>
+          <h2 id="gestureTitle">Prueba los gestos</h2>
+          <p>En un dispositivo táctil, pellizca la imagen con dos dedos. Mantén presionada la tarjeta para abrir sus opciones.</p>
+        </div>
+      </div>
+
+      <ion-card
+        #pressTarget
+        class="gesture-card"
+        (pointerdown)="registrarPuntero($event)"
+        (pointermove)="moverPuntero($event)"
+        (pointerup)="liberarPuntero($event)"
+        (pointercancel)="liberarPuntero($event)"
+        (pointerleave)="salirPuntero($event)">
+        <ion-card-header>
+          <ion-card-title>Vista previa de un servicio</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div #imageFrame class="gesture-image-frame">
+            <img
+              class="gesture-zoom-image"
+              src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=900"
+              alt="Profesional realizando una reparación"
+              draggable="false"
+              [style.transform]="'translate3d(' + panX + 'px, ' + panY + 'px, 0) scale(' + zoomScale + ')'"
+              (wheel)="zoomConRueda($event)"
+              (contextmenu)="$event.preventDefault()">
+          </div>
+          <p class="gesture-hint">Pinch/Zoom: separa o junta dos dedos. Cuando esté ampliada, arrastra con un dedo para moverla.</p>
+          <div class="zoom-controls" aria-label="Controles auxiliares de zoom">
+            <button type="button" (click)="reducirZoom()" aria-label="Reducir imagen">−</button>
+            <span>Zoom {{ (zoomScale * 100).toFixed(0) }}%</span>
+            <button type="button" (click)="aumentarZoom()" aria-label="Ampliar imagen">+</button>
+            <button type="button" class="zoom-reset" (click)="restablecerZoom()">Restablecer</button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      @if (mostrarMenuContextual) {
+        <div class="context-menu" role="group" aria-label="Menú contextual del servicio">
+          <strong>Opciones del servicio</strong>
+          <p>Mantener presionado activó este menú contextual.</p>
+          <div class="context-menu-actions">
+            <button type="button" (click)="seleccionarOpcionContextual('Ver detalles')">Ver detalles</button>
+            <button type="button" (click)="seleccionarOpcionContextual('Guardar en favoritos')">Guardar favorito</button>
+            <button type="button" class="context-close" (click)="cerrarMenuContextual()">Cerrar</button>
+          </div>
+          @if (mensajeContextual) {
+            <small>{{ mensajeContextual }}</small>
+          }
+        </div>
+      }
+
+      <p class="gesture-hint swipe-instruction">
+        Prueba Swipe: desliza esta solicitud hacia la izquierda. Aparecerá la acción roja «Eliminar».
+      </p>
+      @if (solicitudDemo) {
+        <div
+          class="swipe-gesture-track"
+          (pointerdown)="iniciarSwipeSolicitud($event)"
+          (pointerup)="finalizarSwipeSolicitud($event)"
+          (pointercancel)="cancelarSwipeSolicitud()">
+          <ion-list class="swipe-demo-list" lines="none">
+            <ion-item-sliding #solicitudSliding (ionSwipe)="eliminarSolicitudDemo()">
+              <ion-item class="swipe-demo-item" detail="false">
+                <ion-label>
+                  <h2>Solicitud de mantenimiento</h2>
+                  <p>Desliza hacia la izquierda para eliminar esta solicitud de prueba.</p>
+                </ion-label>
+                <span slot="end" class="swipe-direction-hint" aria-hidden="true">←</span>
+              </ion-item>
+              <ion-item-options side="end">
+                <ion-item-option color="danger" expandable="true" (click)="eliminarSolicitudDemo()">
+                  <span class="delete-option-content">🗑 Eliminar</span>
+                </ion-item-option>
+              </ion-item-options>
+            </ion-item-sliding>
+          </ion-list>
+        </div>
+      } @else {
+        <div class="gesture-success" role="status">Solicitud de demostración eliminada correctamente.</div>
+        <button type="button" class="restore-demo" (click)="restaurarSolicitudDemo()">Restaurar solicitud de prueba</button>
+      }
+      <p class="gesture-note">Pull-to-refresh: arrastra hacia abajo desde el borde superior del contenido para actualizar el directorio.</p>
+    </section>
+
+    @if (modoContacto) {
+      <aside class="contact-guide" role="status">
+        <strong>Contacto directo con profesionales</strong>
+        <p>Selecciona un profesional y pulsa «Contactar por WhatsApp». El enlace abrirá una conversación con el número publicado en su perfil.</p>
+      </aside>
+    }
+
+    <!-- RESULTADOS -->
+    <section class="results-section">
+
+      <div class="results-heading">
+        <div>
+          <h2>Profesionales disponibles</h2>
+          <p>Encuentra el especialista adecuado para ti.</p>
+        </div>
+
+        <span class="results-count">
+          {{ profesionalesFiltrados.length }}
+        </span>
+      </div>
+
+      <!-- CARGANDO -->
+      @if (cargando) {
+        <div class="status-card">
+          <div class="loading-spinner"></div>
+          <p>Buscando profesionales...</p>
+        </div>
+      }
+
+      <!-- ERROR -->
+      @if (error) {
+        <div class="error-card" role="alert">
+          <span>⚠️</span>
+          <p>{{ error }}</p>
+
+          <button
+            type="button"
+            (click)="cargarProfesionales()">
+            Intentar nuevamente
+          </button>
+        </div>
+      }
+
+      <!-- SIN PROFESIONALES -->
+      @if (!cargando && !error && profesionales.length === 0) {
+        <div class="empty-card">
+          <div class="empty-icon">👷</div>
+          <h3>Aún no hay profesionales</h3>
+          <p>
+            Cuando los profesionales se registren en ResuelveRD,
+            aparecerán aquí.
+          </p>
+        </div>
+      }
+
+      <!-- SIN COINCIDENCIAS -->
+      @if (
+        !cargando &&
+        !error &&
+        profesionales.length > 0 &&
+        profesionalesFiltrados.length === 0
+      ) {
+        <div class="empty-card">
+          <div class="empty-icon">🔎</div>
+          <h3>No encontramos resultados</h3>
+          <p>Prueba con otra especialidad o municipio.</p>
+
+          <button
+            type="button"
+            class="clear-filters"
+            (click)="limpiarFiltros()">
+            Quitar filtros
+          </button>
+        </div>
+      }
+
+      <!-- LISTADO DE PROFESIONALES -->
+      @if (!cargando && !error) {
+
+        <div class="professionals-list">
+
+          @for (
+            profesional of profesionalesFiltrados;
+            track profesional.id
+          ) {
+
+            <article class="professional-card">
+
+              <!-- INFORMACIÓN PRINCIPAL -->
+              <div class="professional-top">
+
+                @if (profesional.foto_url) {
+
+                  <img
+                    class="professional-avatar"
+                    [src]="profesional.foto_url"
+                    [alt]="'Foto de ' + (
+                      profesional.nombre_completo || 'profesional'
+                    )">
+
+                } @else {
+
+                  <div class="professional-avatar avatar-fallback">
+                    {{ iniciales(profesional.nombre_completo) }}
+                  </div>
+
+                }
+
+                <div class="professional-info">
+
+                  <div class="professional-name-row">
+
+                    <h3>
+                      {{ profesional.nombre_completo || 'Profesional' }}
+                    </h3>
+
+                    @if (profesional.verificado) {
+                      <span
+                        class="verified-badge"
+                        title="Profesional verificado">
+                        ✓
+                      </span>
+                    }
+
+                  </div>
+
+                  <span class="specialty-badge">
+                    {{ profesional.especialidad || 'Servicio general' }}
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- DETALLES -->
+              <div class="professional-details">
+
+                @if (profesional.municipio) {
+                  <p>📍 {{ profesional.municipio }}</p>
+                }
+
+                @if (profesional.experiencia) {
+                  <p>
+                    ⭐ {{ profesional.experiencia }} de experiencia
+                  </p>
+                }
+
+              </div>
+
+              <!-- CONTACTO POR WHATSAPP -->
+              @if (
+                enlaceWhatsApp(profesional.telefono);
+                as whatsappUrl
+              ) {
+
+                <a
+                  class="contact-button whatsapp-button"
+                  [href]="whatsappUrl"
+                  target="_blank"
+                  rel="noopener noreferrer">
+
+                  Contactar por WhatsApp →
+
+                </a>
+
+              } @else {
+
+                <p class="contact-unavailable">
+                  Contacto no disponible
+                </p>
+
+              }
+
+            </article>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+  </main>
+
+</ion-content>

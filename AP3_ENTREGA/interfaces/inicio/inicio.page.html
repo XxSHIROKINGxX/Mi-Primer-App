@@ -1,0 +1,211 @@
+
+<ion-header [translucent]="false" class="home-header">
+  <ion-toolbar>
+    <div class="toolbar-content">
+      <app-sidebar-toggle></app-sidebar-toggle>
+      <div class="brand">
+        <div class="brand-logo">R</div>
+        <div class="brand-name">
+          Resuelve<span>RD</span>
+        </div>
+      </div>
+
+      <div class="location">
+        <span>📍</span>
+        <span>San Cristóbal</span>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+
+  <main class="home-container">
+
+    <!-- BIENVENIDA -->
+    <section class="welcome-section">
+
+      <div class="welcome-text">
+        <span class="welcome-tag">TU SOLUCIÓN ESTÁ AQUÍ</span>
+
+        <h1>
+          ¿Qué necesitas<br>
+          <span>resolver hoy?</span>
+        </h1>
+
+        <p>
+          Encuentra profesionales y servicios
+          cerca de ti.
+        </p>
+      </div>
+
+      <div class="welcome-illustration">
+        🏡
+      </div>
+
+    </section>
+
+    <!-- BUSCADOR FUNCIONAL -->
+    <section class="search-section" aria-label="Buscar servicios">
+      <div class="search-box">
+        <ion-icon name="search-outline" class="search-icon" aria-hidden="true"></ion-icon>
+        <input
+          type="search"
+          name="busquedaInicio"
+          [(ngModel)]="busquedaInicio"
+          (keydown.enter)="ejecutarBusqueda()"
+          placeholder="Busca plomería, electricidad..."
+          aria-label="Escribe el servicio que necesitas">
+        <button type="button" class="search-submit" (click)="ejecutarBusqueda()" aria-label="Buscar profesionales">
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+      </div>
+      <p>Encuentra rápidamente el servicio que necesitas.</p>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="categories-section">
+
+      <div class="section-heading">
+        <div>
+          <h2>Explora servicios</h2>
+          <p>Encuentra lo que estás buscando</p>
+        </div>
+
+      </div>
+
+      <div class="category-grid">
+        @for (categoria of categorias; track categoria.nombre) {
+          <ion-card
+            button
+            class="category-card"
+            (click)="buscarCategoria(categoria.nombre)"
+            [attr.aria-label]="'Buscar profesionales de ' + categoria.nombre">
+            <div class="category-icon" [ngClass]="categoria.color">{{ categoria.icono }}</div>
+            <span>{{ categoria.nombre }}</span>
+            <small>Ver profesionales</small>
+          </ion-card>
+        }
+      </div>
+
+    </section>
+
+    <ion-list class="home-quick-list" aria-label="Accesos rápidos">
+      <ion-item button detail="true" (click)="abrirDirectorio()" aria-label="Abrir profesionales de tu comunidad">
+        <ion-icon name="people-outline" slot="start" aria-hidden="true"></ion-icon>
+        <ion-label>
+          <h2>Profesionales de tu comunidad</h2>
+          <p>Busca especialistas por servicio y municipio.</p>
+        </ion-label>
+      </ion-item>
+      <ion-item button detail="true" (click)="abrirContacto()" aria-label="Ver opciones de contacto directo">
+        <ion-icon name="chatbubbles-outline" slot="start" aria-hidden="true"></ion-icon>
+        <ion-label>
+          <h2>Contacto directo</h2>
+          <p>Comunícate por WhatsApp con profesionales disponibles.</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <!-- DESTACADO -->
+    <section class="featured-section">
+
+      <div class="featured-content">
+
+        <span class="featured-label">
+          RESUELVERD
+        </span>
+
+        <h2>
+          La ayuda que necesitas,
+          está más cerca.
+        </h2>
+
+        <p>
+          Conecta con profesionales de tu comunidad
+          y encuentra soluciones para tu hogar.
+        </p>
+
+      </div>
+
+      <div class="featured-illustration">
+        🛠️
+      </div>
+
+    </section>
+
+    <!-- PROFESIONALES -->
+    <section class="professionals-section">
+
+      <div class="section-heading">
+        <div>
+          <h2>Encuentra profesionales</h2>
+          <p>Servicios disponibles en tu comunidad</p>
+        </div>
+      </div>
+
+      <div class="empty-professionals">
+
+        <div class="empty-icon">👷</div>
+
+        <h3>¡Próximamente!</h3>
+
+        <p>
+          Aquí aparecerán los profesionales registrados
+          en ResuelveRD.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- REGISTRO PROFESIONAL -->
+    <section class="professional-banner">
+
+      <div>
+        <span>¿OFRECES SERVICIOS?</span>
+
+        <h2>
+          ¡Forma parte de ResuelveRD!
+        </h2>
+
+        <p>
+          Conecta con nuevos clientes y haz crecer
+          tu actividad profesional.
+        </p>
+        <button type="button" class="professional-cta" (click)="registrarComoProfesional()">
+          Quiero ofrecer mis servicios
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="professional-icon">
+        🤝
+      </div>
+
+    </section>
+
+    <!-- PIE -->
+    <footer class="home-footer">
+      <div class="footer-brand">
+        Resuelve<span>RD</span>
+      </div>
+
+      <p>
+        Lo necesitas, lo encuentras.
+      </p>
+
+      <small>
+        © 2026 ResuelveRD · San Cristóbal, República Dominicana
+      </small>
+    </footer>
+
+  </main>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" routerLink="/tabs/tab2" aria-label="Buscar profesionales">
+      <ion-icon name="search-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

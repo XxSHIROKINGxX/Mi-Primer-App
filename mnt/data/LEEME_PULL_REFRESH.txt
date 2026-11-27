@@ -1,0 +1,17 @@
+CORRECCION PULL-TO-REFRESH - RESUELVERD
+
+1. Detener el servidor con Ctrl+C.
+2. Extraer este ZIP en la raiz de mi-primer-app (la carpeta que contiene package.json).
+3. Aceptar combinar carpetas y reemplazar:
+   src/app/tab2/tab2.page.html
+   src/app/tab2/tab2.page.ts
+   src/app/tab2/tab2.page.scss
+4. No reemplazar package.json ni borrar node_modules.
+5. Iniciar:
+   npm.cmd start -- --host 0.0.0.0 --port 4200
+6. En el S22, abrir la pantalla Buscar, desplazarse hasta el INICIO del contenido,
+   y desde justo debajo de la barra superior arrastrar hacia abajo unos 5-7 cm.
+
+El refresher nativo ion-refresher ya estaba en el primer hijo de ion-content.
+Esta correccion baja el umbral, mejora la indicacion visual y mantiene el spinner
+visible al menos 850 ms para que se note cuando se dispara el evento.

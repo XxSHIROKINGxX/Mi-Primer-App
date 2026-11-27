@@ -1,0 +1,64 @@
+<ion-app>
+  <ion-split-pane contentId="main-content" when="(min-width: 992px)" [disabled]="!navigationMenu.sidebarExpanded()">
+    <ion-menu
+      contentId="main-content"
+      menuId="resuelve-menu"
+      side="start"
+      type="overlay">
+      <ion-header>
+        <ion-toolbar class="resuelve-menu-toolbar">
+          <div class="menu-brand">
+            <div class="menu-logo">R</div>
+            <div class="menu-brand-text">
+              <strong>ResuelveRD</strong>
+              <span>Servicios locales confiables</span>
+            </div>
+          </div>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="resuelve-menu-content">
+        <ion-list lines="none" class="resuelve-menu-list">
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item button detail="false" routerLink="/tabs/tab1" routerDirection="root">
+              <ion-icon slot="start" name="home-outline"></ion-icon>
+              <ion-label>Inicio</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item button detail="false" routerLink="/tabs/tab2" routerDirection="root">
+              <ion-icon slot="start" name="search-outline"></ion-icon>
+              <ion-label>Buscar profesionales</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item button detail="false" routerLink="/tabs/tab3" routerDirection="root">
+              <ion-icon slot="start" name="person-circle-outline"></ion-icon>
+              <ion-label>Mi perfil</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item button detail="false" routerLink="/tabs/tab2" routerDirection="root">
+              <ion-icon slot="start" name="list-outline"></ion-icon>
+              <ion-label>Directorio de servicios</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item button detail="false" routerLink="/bienvenida" routerDirection="root">
+              <ion-icon slot="start" name="close-circle-outline"></ion-icon>
+              <ion-label>Salir al inicio</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ion-list>
+
+        <div class="menu-footer">ResuelveRD © 2026 · San Cristóbal</div>
+      </ion-content>
+    </ion-menu>
+
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>

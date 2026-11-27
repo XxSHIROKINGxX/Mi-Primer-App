@@ -1,0 +1,136 @@
+
+<ion-content [fullscreen]="true" class="welcome-content">
+
+  <main class="welcome-page">
+
+    <section class="welcome-card">
+
+      <!-- LOGOTIPO -->
+      <header class="brand-header">
+        <div class="brand-logo">
+          <svg viewBox="0 0 64 64" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 29L32 8L56 29"
+              stroke="#123B78" stroke-width="5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 27V54H49V27"
+              stroke="#123B78" stroke-width="5"
+              stroke-linejoin="round"/>
+            <path d="M27 54V39H38V54"
+              stroke="#E52B35" stroke-width="5"
+              stroke-linejoin="round"/>
+            <path d="M39 19L47 11"
+              stroke="#E52B35" stroke-width="5"
+              stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="brand-name">
+          Resuelve<span>RD</span>
+        </div>
+        <p class="brand-subtitle">
+          SERVICIOS LOCALES CONFIABLES
+        </p>
+      </header>
+
+      <!-- PRESENTACIÓN -->
+      <section class="hero-section">
+        <span class="location-label">
+          <span class="location-dot"></span>
+          SAN CRISTÓBAL, REPÚBLICA DOMINICANA
+        </span>
+
+        <h1>
+          Lo necesitas,<br>
+          <span>lo encuentras.</span>
+        </h1>
+
+        <p>
+          Conecta con profesionales de confianza
+          para resolver lo que necesitas.
+        </p>
+      </section>
+
+      <!-- ILUSTRACIÓN -->
+      <div class="hero-illustration">
+        <div class="illustration-circle">
+          <span class="tool tool-one">🔧</span>
+          <span class="tool tool-two">🏠</span>
+          <span class="tool tool-three">🛠️</span>
+          <div class="illustration-center">RD</div>
+        </div>
+        <div class="illustration-caption">
+          Soluciones cerca de ti
+        </div>
+      </div>
+
+      <!-- SELECCIÓN DE USUARIO -->
+      <section class="role-section">
+
+        <h2>¿Cómo deseas utilizar ResuelveRD?</h2>
+
+        <p class="role-description">
+          Selecciona el tipo de cuenta para continuar.
+        </p>
+
+        <div class="role-options">
+
+          <button
+            type="button"
+            class="role-card"
+            [class.selected]="selectedRole === 'cliente'"
+            [attr.aria-pressed]="selectedRole === 'cliente'"
+            (click)="selectRole('cliente')">
+
+            <span class="role-icon">🔍</span>
+
+            <span class="role-text">
+              <strong>Busco un servicio</strong>
+              <small>Quiero encontrar profesionales.</small>
+            </span>
+
+            <span class="selection-circle"></span>
+          </button>
+
+          <button
+            type="button"
+            class="role-card"
+            [class.selected]="selectedRole === 'profesional'"
+            [attr.aria-pressed]="selectedRole === 'profesional'"
+            (click)="selectRole('profesional')">
+
+            <span class="role-icon">🧰</span>
+
+            <span class="role-text">
+              <strong>Ofrezco servicios</strong>
+              <small>Quiero ofrecer mi trabajo.</small>
+            </span>
+
+            <span class="selection-circle"></span>
+          </button>
+
+        </div>
+
+        <button
+          type="button"
+          class="continue-button"
+          [disabled]="!selectedRole"
+          (click)="continue()">
+
+          Continuar
+          <span>→</span>
+        </button>
+
+      </section>
+
+      <!-- PIE DE PÁGINA -->
+      <footer class="welcome-footer">
+        <span>Hecho para conectar personas y soluciones.</span>
+        <strong>ResuelveRD © 2026</strong>
+      </footer>
+
+    </section>
+
+  </main>
+
+</ion-content>

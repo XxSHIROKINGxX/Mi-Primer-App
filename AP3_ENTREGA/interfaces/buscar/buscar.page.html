@@ -1,0 +1,307 @@
+
+<ion-content [fullscreen]="true" class="search-content">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content pullingText="Desliza para actualizar" refreshingText="Actualizando profesionales..."></ion-refresher-content>
+  </ion-refresher>
+
+  <main class="search-page">
+
+    <!-- ENCABEZADO -->
+    <header class="search-heading">
+      <ion-menu-button aria-label="Abrir menú"></ion-menu-button>
+      <span class="search-tag">RESUELVERD · DIRECTORIO</span>
+
+      <h1>Buscar profesionales</h1>
+
+      <p>
+        Encuentra especialistas que puedan ayudarte
+        con lo que necesitas.
+      </p>
+    </header>
+
+    <!-- BUSCADOR -->
+    <section class="search-panel">
+
+      <label for="buscarProfesional">
+        ¿Qué servicio necesitas?
+      </label>
+
+      <div class="search-input">
+        <span class="search-symbol">⌕</span>
+
+        <input
+          id="buscarProfesional"
+          type="search"
+          name="busqueda"
+          [(ngModel)]="busqueda"
+          placeholder="Ej. Plomería, electricidad..."
+          autocomplete="off">
+
+        @if (busqueda) {
+          <button
+            type="button"
+            class="clear-search"
+            (click)="busqueda = ''">
+            ×
+          </button>
+        }
+      </div>
+
+      <!-- FILTROS -->
+      <div class="filters-grid">
+
+        <div class="filter-field">
+          <label for="especialidad">Especialidad</label>
+
+          <select
+            id="especialidad"
+            name="especialidad"
+            [(ngModel)]="especialidadSeleccionada">
+
+            <option value="">Todas las especialidades</option>
+
+            @for (
+              especialidad of especialidadesDisponibles;
+              track especialidad
+            ) {
+              <option [value]="especialidad">
+                {{ especialidad }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="municipio">Municipio</label>
+
+          <select
+            id="municipio"
+            name="municipio"
+            [(ngModel)]="municipioSeleccionado">
+
+            <option value="">Todos los municipios</option>
+
+            @for (
+              municipio of municipiosDisponibles;
+              track municipio
+            ) {
+              <option [value]="municipio">
+                {{ municipio }}
+              </option>
+            }
+          </select>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="clear-filters"
+        (click)="limpiarFiltros()">
+        Limpiar filtros
+      </button>
+
+    </section>
+
+    <!-- PRÁCTICA DE GESTOS AP3 -->
+    <section class="results-section gesture-practice">
+      <div class="results-heading"><div><h2>Prueba los gestos</h2><p>Amplía la imagen con dos dedos y mantén presionada la tarjeta para ver opciones.</p></div></div>
+      <ion-card #pressTarget class="gesture-card">
+        <ion-card-header><ion-card-title>Vista previa de un servicio</ion-card-title></ion-card-header>
+        <ion-card-content>
+          <img #zoomImage class="gesture-zoom-image" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=900" alt="Profesional realizando una reparación"
+            [style.transform]="'scale(' + zoomScale + ')'"
+            (touchstart)="iniciarPinch($event)" (touchmove)="moverPinch($event)" (touchend)="finalizarPinch()" />
+          <p class="gesture-hint">Pellizca la imagen para ampliar · Pinch/Zoom</p>
+        </ion-card-content>
+      </ion-card>
+      <p class="gesture-hint">Desliza la fila hacia la izquierda para eliminarla</p>
+      @if (solicitudDemo) {
+        <ion-list>
+          <ion-item-sliding>
+            <ion-item><ion-label><h2>Solicitud de mantenimiento</h2><p>Ejemplo para probar el gesto swipe</p></ion-label></ion-item>
+            <ion-item-options side="end"><ion-item-option color="danger" expandable="true" (click)="eliminarSolicitudDemo()">Eliminar</ion-item-option></ion-item-options>
+          </ion-item-sliding>
+        </ion-list>
+      }
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="results-section">
+
+      <div class="results-heading">
+        <div>
+          <h2>Profesionales disponibles</h2>
+          <p>Encuentra el especialista adecuado para ti.</p>
+        </div>
+
+        <span class="results-count">
+          {{ profesionalesFiltrados.length }}
+        </span>
+      </div>
+
+      <!-- CARGANDO -->
+      @if (cargando) {
+        <div class="status-card">
+          <div class="loading-spinner"></div>
+          <p>Buscando profesionales...</p>
+        </div>
+      }
+
+      <!-- ERROR -->
+      @if (error) {
+        <div class="error-card" role="alert">
+          <span>⚠️</span>
+          <p>{{ error }}</p>
+
+          <button
+            type="button"
+            (click)="cargarProfesionales()">
+            Intentar nuevamente
+          </button>
+        </div>
+      }
+
+      <!-- SIN PROFESIONALES -->
+      @if (!cargando && !error && profesionales.length === 0) {
+        <div class="empty-card">
+          <div class="empty-icon">👷</div>
+          <h3>Aún no hay profesionales</h3>
+          <p>
+            Cuando los profesionales se registren en ResuelveRD,
+            aparecerán aquí.
+          </p>
+        </div>
+      }
+
+      <!-- SIN COINCIDENCIAS -->
+      @if (
+        !cargando &&
+        !error &&
+        profesionales.length > 0 &&
+        profesionalesFiltrados.length === 0
+      ) {
+        <div class="empty-card">
+          <div class="empty-icon">🔎</div>
+          <h3>No encontramos resultados</h3>
+          <p>Prueba con otra especialidad o municipio.</p>
+
+          <button
+            type="button"
+            class="clear-filters"
+            (click)="limpiarFiltros()">
+            Quitar filtros
+          </button>
+        </div>
+      }
+
+      <!-- LISTADO DE PROFESIONALES -->
+      @if (!cargando && !error) {
+
+        <div class="professionals-list">
+
+          @for (
+            profesional of profesionalesFiltrados;
+            track profesional.id
+          ) {
+
+            <article class="professional-card">
+
+              <!-- INFORMACIÓN PRINCIPAL -->
+              <div class="professional-top">
+
+                @if (profesional.foto_url) {
+
+                  <img
+                    class="professional-avatar"
+                    [src]="profesional.foto_url"
+                    [alt]="'Foto de ' + (
+                      profesional.nombre_completo || 'profesional'
+                    )">
+
+                } @else {
+
+                  <div class="professional-avatar avatar-fallback">
+                    {{ iniciales(profesional.nombre_completo) }}
+                  </div>
+
+                }
+
+                <div class="professional-info">
+
+                  <div class="professional-name-row">
+
+                    <h3>
+                      {{ profesional.nombre_completo || 'Profesional' }}
+                    </h3>
+
+                    @if (profesional.verificado) {
+                      <span
+                        class="verified-badge"
+                        title="Profesional verificado">
+                        ✓
+                      </span>
+                    }
+
+                  </div>
+
+                  <span class="specialty-badge">
+                    {{ profesional.especialidad || 'Servicio general' }}
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- DETALLES -->
+              <div class="professional-details">
+
+                @if (profesional.municipio) {
+                  <p>📍 {{ profesional.municipio }}</p>
+                }
+
+                @if (profesional.experiencia) {
+                  <p>
+                    ⭐ {{ profesional.experiencia }} de experiencia
+                  </p>
+                }
+
+              </div>
+
+              <!-- CONTACTO POR WHATSAPP -->
+              @if (
+                enlaceWhatsApp(profesional.telefono);
+                as whatsappUrl
+              ) {
+
+                <a
+                  class="contact-button whatsapp-button"
+                  [href]="whatsappUrl"
+                  target="_blank"
+                  rel="noopener noreferrer">
+
+                  Contactar por WhatsApp →
+
+                </a>
+
+              } @else {
+
+                <p class="contact-unavailable">
+                  Contacto no disponible
+                </p>
+
+              }
+
+            </article>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+  </main>
+
+</ion-content>

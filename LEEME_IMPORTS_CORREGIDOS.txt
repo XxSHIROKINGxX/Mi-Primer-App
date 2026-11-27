@@ -1,0 +1,16 @@
+CORRECCION SEGURA DE IMPORTS - RESUELVERD
+
+Este parche reemplaza SOLAMENTE: src/app/tab2/tab2.page.ts
+
+1. Detén el servidor si está ejecutándose con Ctrl+C en la terminal que lo inició.
+2. Extrae este ZIP en la raíz de mi-primer-app (donde está package.json).
+3. Acepta combinar carpetas y reemplazar tab2.page.ts.
+4. No reemplaces tab2.page.html ni tab2.page.scss. No borres node_modules ni package-lock.json.
+5. Abre tab2.page.ts y guarda con Ctrl+S.
+6. En una sola terminal, dentro de la raíz del proyecto, inicia:
+   npm.cmd start -- --host 0.0.0.0 --port 4200
+
+Qué corrige: importa como tipos AfterViewInit, ElementRef, OnDestroy, OnInit y Subscription;
+ordena @ionic/angular antes de rxjs. No cambia la lógica del refresher, Swipe, zoom ni long-press.
+
+El refresher conserva event.target.complete() dentro de finally.
